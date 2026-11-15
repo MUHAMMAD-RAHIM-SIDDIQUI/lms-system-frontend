@@ -1,28 +1,33 @@
-# LMS Frontend (Student + Trainer)
+# SkillNest - Learning Management System (Frontend)
 
-React + Vite frontend for an existing LMS backend.
+SkillNest is a full-stack learning management system where students can browse and buy courses, trainers can create courses and earn through them, and admins can manage the whole platform. This repository holds the frontend for the student and trainer panels.
 
-## Setup
+**Live Demo:** https://lms-132.netlify.app/
 
-1. `npm install`
-2. Copy `.env.example` to `.env` and check the URLs:
-   - `VITE_API_BASE_URL=http://localhost:5001/api`
-   - `VITE_SERVER_URL=http://localhost:5001` (used for profile images)
-3. `npm run dev` and open http://localhost:5173
+## What it does
 
-## Folder structure
+- **Student panel** - Browse courses, buy them through a secure Stripe checkout, and access purchased courses from a personal course library.
+- **Trainer panel** - Create and manage courses, track sales and enrolled students, and onboard for payouts through Stripe Connect.
+- **Admin panel** - Approve or reject trainers and courses, manage users, and monitor platform-wide revenue and transactions.
+- **Authentication** - JWT authentication with role-based access control and OTP email verification.
 
-```
-src/
-  api/         axios instance + all student/trainer API calls
-  context/     StudentAuthContext + TrainerAuthContext (separate logins)
-  components/  Navbars, ProtectedRoute, Loader, Message, CourseCard
-  pages/
-    student/   signup, otp, login, forgot password, courses, my courses
-    trainer/   signup, otp, login, dashboard, courses, sales, students
-  App.jsx      all routes
-  main.jsx     app entry
+## Tech Stack
+
+React.js, Vite, Node.js, Express.js, MongoDB, Stripe Connect, JWT
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
 ```
 
-Student token is kept in `studentToken` / `studentUser`, trainer token in
-`trainerToken` / `trainerUser`, so both sides can be logged in separately.
+The frontend talks to the LMS backend, so make sure the backend is running and the API URL is set in the environment variables before you start.
+
+## Author
+
+**Muhammad Rahim Siddiqui** - MERN Stack Developer, Hyderabad, Pakistan
+
+- Portfolio: https://portfolio-lsu49am5q-raheem-siddiqui-576s-projects.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/muhammad-rahim-siddiqui-4a539a3a0/
+- GitHub: https://github.com/MUHAMMAD-RAHIM-SIDDIQUI
